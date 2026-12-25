@@ -8,26 +8,23 @@ namespace Content.Shared._Functional.TutorialServer;
 /// Wizden's station tileset dropped most floors from 4 visual variants to 1.
 /// Maps saved before that still store variant 1–3, and the client draws
 /// <c>noTile.png</c> (purple/black checkers) whenever
-/// <c>tile.Variant &gt;= definition.Variants</c>. Clamp on grid startup so
-/// ported tutorial maps render.
+/// <c>tile.Variant &gt;= definition.Variants</c>. Clamp tutorial grids after
+/// load so ported tutorial maps render, without rewriting vanilla save/load.
 /// </summary>
 public sealed partial class TutorialTileVariantClampSystem : EntitySystem
 {
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private ITileDefinitionManager _tiles = default!;
 
-    public override void Initialize()
+    /// <summary>
+    /// Clamps every grid on a loaded tutorial map or grid result.
+    /// </summary>
+    public void ClampGrid(EntityUid gridUid)
     {
-        base.Initialize();
-        SubscribeLocalEvent<GridStartupEvent>(OnGridStartup);
-    }
-
-    private void OnGridStartup(GridStartupEvent ev)
-    {
-        if (!TryComp(ev.EntityUid, out MapGridComponent? grid))
+        if (!TryComp(gridUid, out MapGridComponent? grid))
             return;
 
-        ClampVariants(ev.EntityUid, grid);
+        ClampVariants(gridUid, grid);
     }
 
     /// <summary>

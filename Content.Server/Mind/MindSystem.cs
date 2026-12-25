@@ -32,7 +32,7 @@ public sealed partial class MindSystem : SharedMindSystem
         SubscribeLocalEvent<MindComponent, ComponentShutdown>(OnMindShutdown);
     }
 
-    private void OnMindShutdown(EntityUid uid, MindComponent mind, ComponentShutdown args)
+    private void OnMindShutdown(EntityUid uid, MindComponent mind, ref ComponentShutdown args) //Tutorial
     {
         if (mind.UserId is {} user)
         {
@@ -52,6 +52,17 @@ public sealed partial class MindSystem : SharedMindSystem
     {
         if (!TryGetMind(uid, out var mindId, out var mind, component))
             return;
+
+        //Tutorial - Begin
+        // Visiting ghost deletion can run MindContainer termination before UnVisit. If this
+        // entity is the visiting ghost, return the mind to its body instead of spawning a
+        // replacement observer.
+        if (mind.VisitingEntity == uid)
+        {
+            UnVisit(mindId, mind);
+            return;
+        }
+        //Tutorial - End
 
         // If the player is currently visiting some other entity, simply attach to that entity.
         if (mind.VisitingEntity is {Valid: true} visiting

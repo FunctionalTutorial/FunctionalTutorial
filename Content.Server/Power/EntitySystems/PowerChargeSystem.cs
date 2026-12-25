@@ -1,4 +1,4 @@
-﻿using Content.Server.Administration.Logs;
+using Content.Server.Administration.Logs;
 using Content.Server.Audio;
 using Content.Server.Power.Components;
 using Content.Shared.Database;
@@ -58,7 +58,7 @@ public sealed partial class PowerChargeSystem : EntitySystem
             args.Cancel();
     }
 
-    private void OnComponentShutdown(EntityUid uid, PowerChargeComponent component, ComponentShutdown args)
+    private void OnComponentShutdown(EntityUid uid, PowerChargeComponent component, ref ComponentShutdown args) //Tutorial
     {
         if (!component.Active)
             return;

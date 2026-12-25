@@ -42,7 +42,7 @@ public abstract partial class SharedStunSystem : EntitySystem
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<StunnedComponent, ComponentStartup>(UpdateCanMove);
+        SubscribeLocalEvent<StunnedComponent, ComponentStartup>(OnStunStartup); //Tutorial
         SubscribeLocalEvent<StunnedComponent, ComponentShutdown>(OnStunShutdown);
 
         SubscribeLocalEvent<StunOnContactComponent, StartCollideEvent>(OnStunOnContactCollide);
@@ -106,14 +106,21 @@ public abstract partial class SharedStunSystem : EntitySystem
     private void OnStunShutdown(Entity<StunnedComponent> ent, ref ComponentShutdown args)
     {
         // This exists so the client can end their funny animation if they're playing one.
-        UpdateCanMove(ent, ent.Comp, args);
+        UpdateCanMove(ent); //Tutorial
         Appearance.RemoveData(ent, StunVisuals.SeeingStars);
     }
 
-    private void UpdateCanMove(EntityUid uid, StunnedComponent component, EntityEventArgs args)
+    //Tutorial - Begin
+    private void OnStunStartup(EntityUid uid, StunnedComponent component, ComponentStartup args)
+    {
+        UpdateCanMove(uid);
+    }
+
+    private void UpdateCanMove(EntityUid uid)
     {
         Blocker.UpdateCanMove(uid);
     }
+    //Tutorial - End
 
     private void OnStunOnContactCollide(Entity<StunOnContactComponent> ent, ref StartCollideEvent args)
     {

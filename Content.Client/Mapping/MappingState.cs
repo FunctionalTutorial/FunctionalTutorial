@@ -47,7 +47,7 @@ public sealed partial class MappingState : GameplayStateBase
     [Dependency] private ILogManager _log = default!;
     [Dependency] private MappingManager _mapping = default!;
     [Dependency] private IOverlayManager _overlays = default!;
-    [Dependency] private IPlacementManager _placement = default!;
+    private PlacementSystem _placement => _entityManager.System<PlacementSystem>(); //Tutorial
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IResourceCache _resources = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -175,7 +175,10 @@ public sealed partial class MappingState : GameplayStateBase
         Screen.EntityPlacementMode.OnItemSelected -= OnEntityPlacementSelected;
         Screen.EraseEntityButton.OnToggled -= OnEraseEntityPressed;
         Screen.EraseDecalButton.OnToggled -= OnEraseDecalPressed;
-        _placement.PlacementChanged -= OnPlacementChanged;
+        //Tutorial - Begin: PlacementSystem may already be unloaded during client reset.
+        if (_entityManager.EntitySysManager.TryGetEntitySystem<PlacementSystem>(out var placement))
+            placement.PlacementChanged -= OnPlacementChanged;
+        //Tutorial - End
         _prototypeManager.PrototypesReloaded -= OnPrototypesReloaded;
 
         UserInterfaceManager.ClearWindows();

@@ -43,6 +43,7 @@ public sealed partial class TutorialRoomTemplateSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private TileSystem _tile = default!;
     [Dependency] private TutorialPracticeRoomSystem _rooms = default!;
+    [Dependency] private TutorialTileVariantClampSystem _tileClamp = default!;
 
     private EntityQuery<MetaDataComponent> _metaQuery;
     private EntityQuery<TransformComponent> _xformQuery;
@@ -499,6 +500,7 @@ public sealed partial class TutorialRoomTemplateSystem : EntitySystem
         if (_mapLoader.TryLoadGrid(mapId, path, out var grid, opts))
         {
             gridUid = grid.Value.Owner;
+            _tileClamp.ClampGrid(gridUid);
             EnsureComp<TutorialRoomTemplateComponent>(gridUid);
             return true;
         }
@@ -517,6 +519,8 @@ public sealed partial class TutorialRoomTemplateSystem : EntitySystem
 
         mapUid = map.Value.Owner;
         gridUid = grids.First().Owner;
+        foreach (var loadedGrid in grids)
+            _tileClamp.ClampGrid(loadedGrid.Owner);
         EnsureComp<TutorialRoomTemplateComponent>(gridUid);
         return true;
     }

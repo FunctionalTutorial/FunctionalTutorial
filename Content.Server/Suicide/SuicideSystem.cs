@@ -35,10 +35,22 @@ public sealed partial class SuicideSystem : SharedSuicideSystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<DamageableComponent, SuicideEvent>(OnDamageableSuicide);
-        SubscribeLocalEvent<MobStateComponent, SuicideEvent>(OnEnvironmentalSuicide);
+        //Tutorial - Begin
+        // Previously we subbed to damageable but it always required mobstate anyway and this removes the ordered event bug too.
+        SubscribeLocalEvent<MobStateComponent, SuicideEvent>(OnSuicide);
+        //Tutorial - End
         SubscribeLocalEvent<MindContainerComponent, SuicideGhostEvent>(OnSuicideGhost);
     }
+
+    //Tutorial - Begin
+    private void OnSuicide(Entity<MobStateComponent> victim, ref SuicideEvent args)
+    {
+        OnEnvironmentalSuicide(victim, ref args);
+
+        if (!args.Handled && TryComp<DamageableComponent>(victim, out var damageable))
+            OnDamageableSuicide((victim, damageable), ref args);
+    }
+    //Tutorial - End
 
     /// <summary>
     /// Calling this function will attempt to kill the user by suiciding on objects in the surrounding area

@@ -51,6 +51,10 @@
     layers:
     - state: internals
     - state: nitrogentank
+  #Tutorial: added tag. Nitrogen boxes parent this, not BoxSurvival, so the oxygen tag does not reach them.
+  - type: Tag
+    tags:
+    - TutorialSurvivalBox
 
 - type: entity
   parent: BoxSurvival

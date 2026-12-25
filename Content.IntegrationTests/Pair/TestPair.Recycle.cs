@@ -2,6 +2,7 @@
 using System.IO;
 using System.Linq;
 using Content.Server.GameTicking;
+using Content.Server.GameTicking.Presets; //Tutorial
 using Content.Server.Preferences.Managers;
 using Content.Shared.CCVar;
 using Content.Shared.GameTicking;
@@ -50,6 +51,24 @@ public sealed partial class TestPair
         await testOut.WriteLineAsync($"Recycling: {Watch.Elapsed.TotalMilliseconds} ms: Setting CVar ");
         await ApplySettings(next);
         await RunTicksSync(1);
+
+        //Tutorial - Begin
+        // Tutorial tests call SetGamePreset("TutorialServer") with no reset delay, which leaves
+        // ResetCountdown null. TryResetPreset then never restores the default, so a recycled
+        // DummyTicker=false pair would start TutorialServer and attach the player to MobObserver.
+        // Recycled InLobby pairs also reload maps on StartRound, so a leftover Sandbox/TutorialServer
+        // preset would add extra game rules that fresh lobby pairs never start.
+        var recycleSettings = (PoolSettings) next;
+        if (recycleSettings.InLobby)
+        {
+            if (gameTicker.Preset?.ID is "TutorialServer" or "Sandbox")
+                await Server.WaitPost(() => gameTicker.SetGamePreset((GamePresetPrototype?) null));
+        }
+        else if (gameTicker.Preset?.ID == "TutorialServer")
+        {
+            await Server.WaitPost(() => gameTicker.SetGamePreset("sandbox"));
+        }
+        //Tutorial - End
 
         // Restart server.
         await testOut.WriteLineAsync($"Recycling: {Watch.Elapsed.TotalMilliseconds} ms: Restarting server again");

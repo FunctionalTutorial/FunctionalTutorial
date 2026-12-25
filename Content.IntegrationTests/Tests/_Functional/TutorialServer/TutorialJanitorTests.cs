@@ -50,6 +50,11 @@ public sealed class TutorialJanitorTests : GameTest
 {
     private static readonly ProtoId<TutorialRolePrototype> RoleId = "TutorialJanitor";
     private static readonly EntProtoId MentorId = "TutorialHoloMentorJanitor";
+    private static readonly ProtoId<TagPrototype> TutorialJanitorCloggedDrainTag = "TutorialJanitorCloggedDrain";
+    private static readonly ProtoId<TagPrototype> TutorialJanitorDisposalTag = "TutorialJanitorDisposal";
+    private static readonly ProtoId<TagPrototype> TrashTag = "Trash";
+    private static readonly EntProtoId TutorialJanitorAssistantProto = "TutorialJanitorAssistant";
+    private static readonly EntProtoId TutorialJanitorSlipCueProto = "TutorialJanitorSlipCue";
 
     [Test]
     public async Task TutorialJanitor_CurriculumResolvesEveryLocaleString()
@@ -206,7 +211,7 @@ public sealed class TutorialJanitorTests : GameTest
             var drainQuery = entMan.EntityQueryEnumerator<DrainComponent, TransformComponent>();
             while (drainQuery.MoveNext(out var uid, out var drain, out var xform))
             {
-                if (xform.MapUid != mapUid || !tags.HasTag(uid, "TutorialJanitorCloggedDrain"))
+                if (xform.MapUid != mapUid || !tags.HasTag(uid, TutorialJanitorCloggedDrainTag))
                     continue;
 
                 foundDrain = true;
@@ -220,7 +225,7 @@ public sealed class TutorialJanitorTests : GameTest
             var disposalQuery = entMan.EntityQueryEnumerator<TransformComponent>();
             while (disposalQuery.MoveNext(out var uid, out var xform))
             {
-                if (xform.MapUid != mapUid || !tags.HasTag(uid, "TutorialJanitorDisposal"))
+                if (xform.MapUid != mapUid || !tags.HasTag(uid, TutorialJanitorDisposalTag))
                     continue;
 
                 disposals.Add((xform.ParentUid, xform.Coordinates.Position));
@@ -274,7 +279,7 @@ public sealed class TutorialJanitorTests : GameTest
                     exits++;
                 if (id == "CryogenicSleepUnit")
                     stockCryo++;
-                if (tags.HasTag(uid, "Trash"))
+                if (tags.HasTag(uid, TrashTag))
                     trash++;
             }
 
@@ -381,12 +386,12 @@ public sealed class TutorialJanitorTests : GameTest
             Assert.That(buckets[0].X, Is.InRange(10f, 14f));
             Assert.That(buckets[0].Y, Is.InRange(7f, 10f));
 
-            var assistantProto = protos.Index<EntityPrototype>("TutorialJanitorAssistant");
+            var assistantProto = protos.Index<EntityPrototype>(TutorialJanitorAssistantProto);
             Assert.That(assistantProto.TryComp<TutorialSlipLoopComponent>(out var loopProto, TutorialCurriculumAssertions.CompFactory), Is.True);
             Assert.That(loopProto!.MinWait, Is.EqualTo(TimeSpan.FromSeconds(5)));
             Assert.That(loopProto.MaxWait, Is.EqualTo(TimeSpan.FromSeconds(10)));
             Assert.That(loopProto.EndTag, Is.EqualTo("TutorialJanitorSlipMark"));
-            Assert.That(protos.Index<EntityPrototype>("TutorialJanitorSlipCue")
+            Assert.That(protos.Index<EntityPrototype>(TutorialJanitorSlipCueProto)
                     .TryComp<TutorialCueComponent>(out _, TutorialCurriculumAssertions.CompFactory),
                 Is.False,
                 "a one-shot approach cue would cancel the loop after the first crossing");
@@ -737,17 +742,17 @@ public sealed class TutorialJanitorTests : GameTest
             var quiet = trainerSys.SpokenLocIds(human!.Value, trainer!, "mop-potassium");
             Assert.That(quiet, Does.Contain("tutorial-janitor-nanci-mop-potassium-mock"));
             Assert.That(quiet, Does.Not.Contain("tutorial-janitor-nanci-mop-potassium-2"));
-            var quietLecture = trainerSys.SpokenLocIds(human.Value, trainer, "lecture");
+            var quietLecture = trainerSys.SpokenLocIds(human.Value, trainer!, "lecture");
             Assert.That(quietLecture, Does.Contain("tutorial-janitor-nanci-lecture-other"));
             Assert.That(quietLecture, Does.Not.Contain("tutorial-janitor-nanci-lecture-3"));
 
             var choice = entMan.EnsureComponent<TutorialToolChoiceComponent>(human.Value);
             choice.Expected.Add("mop-potassium");
-            var boom = trainerSys.SpokenLocIds(human.Value, trainer, "mop-potassium");
+            var boom = trainerSys.SpokenLocIds(human.Value, trainer!, "mop-potassium");
             Assert.That(boom, Does.Contain("tutorial-janitor-nanci-mop-potassium-2"));
             Assert.That(boom, Does.Contain("tutorial-janitor-nanci-mop-potassium-3"));
             Assert.That(boom, Does.Not.Contain("tutorial-janitor-nanci-mop-potassium-mock"));
-            var boomLecture = trainerSys.SpokenLocIds(human.Value, trainer, "lecture");
+            var boomLecture = trainerSys.SpokenLocIds(human.Value, trainer!, "lecture");
             Assert.That(boomLecture, Does.Contain("tutorial-janitor-nanci-lecture-3"));
             Assert.That(boomLecture, Does.Not.Contain("tutorial-janitor-nanci-lecture-other"));
 
@@ -870,11 +875,11 @@ public sealed class TutorialJanitorTests : GameTest
                 "tutorial-janitor-nanci-wear-galoshes-nofeet-3",
             }));
 
-            var humanGaloshes = trainerSys.SpokenLocIds(human.Value, trainer, "wear-galoshes");
+            var humanGaloshes = trainerSys.SpokenLocIds(human.Value, trainer!, "wear-galoshes");
             Assert.That(humanGaloshes, Does.Contain("tutorial-janitor-nanci-wear-galoshes-2"));
             Assert.That(humanGaloshes, Does.Not.Contain("tutorial-janitor-nanci-wear-galoshes-nofeet-1"));
 
-            var dionaSlip = trainerSys.SpokenLocIds(diona.Value, trainer, "watch-slip");
+            var dionaSlip = trainerSys.SpokenLocIds(diona.Value, trainer!, "watch-slip");
             Assert.That(dionaSlip, Does.Contain("tutorial-janitor-nanci-watch-slip-1"));
             Assert.That(dionaSlip, Does.Contain("tutorial-janitor-nanci-watch-slip-nofeet"));
             Assert.That(dionaSlip, Does.Not.Contain("tutorial-janitor-nanci-watch-slip-2"));

@@ -7,7 +7,7 @@ namespace Content.Server._Functional.TutorialServer;
 /// The finale cryopod is the way out of the janitor course. Stock cryosleep wants station records
 /// and an access card the passenger spawn does not have, so this listens for the insert itself.
 /// </summary>
-public sealed class TutorialJanitorExitSystem : EntitySystem
+public sealed partial class TutorialJanitorExitSystem : EntitySystem
 {
     [Dependency] private TutorialServerRuleSystem _tutorial = default!;
 

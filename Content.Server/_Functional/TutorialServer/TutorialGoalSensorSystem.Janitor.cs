@@ -192,7 +192,7 @@ public sealed partial class TutorialGoalSensorSystem
         var query = EntityQueryEnumerator<DecalChunkComponent, ChunkEntityComponent>();
         while (query.MoveNext(out _, out var chunk, out var chunkEnt))
         {
-            if (!TryComp<TransformComponent>(chunkEnt.Root, out var rootXform) || rootXform.MapUid != mapUid)
+            if (!TryComp(chunkEnt.Root, out TransformComponent? rootXform) || rootXform.MapUid != mapUid)
                 continue;
 
             foreach (var decal in chunk.Decals.Values)

@@ -63,6 +63,7 @@ public sealed partial class TutorialShuttleArenaSystem : EntitySystem
     [Dependency] private StationSystem _station = default!;
     [Dependency] private TagSystem _tags = default!;
     [Dependency] private TileSystem _tile = default!;
+    [Dependency] private TutorialTileVariantClampSystem _tileClamp = default!;
 
     private static readonly ProtoId<CargoBountyPrototype> TutorialBounty = "BountyBread";
 
@@ -96,6 +97,7 @@ public sealed partial class TutorialShuttleArenaSystem : EntitySystem
             }
 
             shuttleUid = loaded.Value.Owner;
+            _tileClamp.ClampGrid(shuttleUid);
         }
         else
         {
@@ -134,6 +136,7 @@ public sealed partial class TutorialShuttleArenaSystem : EntitySystem
                     && fallback != null)
                 {
                     shuttleUid = fallback.Value.Owner;
+                    _tileClamp.ClampGrid(shuttleUid);
                     EnsureComp<ShuttleComponent>(shuttleUid);
                     PrepareGrid(shuttleUid);
                     if (!arena.IncludeAtsSell)

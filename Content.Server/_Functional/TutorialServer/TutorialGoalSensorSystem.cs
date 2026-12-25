@@ -295,7 +295,10 @@ public sealed partial class TutorialGoalSensorSystem : EntitySystem
                     break;
                 case TutorialStepComplete.PracticeMobDamageBelow:
                     if (IsPracticeMobDamageBelow(xform.MapUid, sub.MaxDamage))
+                    {
+                        ApplyPostHealCritOnMap(xform.MapUid);
                         _tutorial.AdvanceSubGoal(uid);
+                    }
                     break;
                 case TutorialStepComplete.AmeInjecting:
                     if (IsAmeInjecting(xform.MapUid))

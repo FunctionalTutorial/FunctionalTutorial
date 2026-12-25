@@ -39,6 +39,7 @@
   id: TutorialHoloMentorJanitor
   name: N.A.N.C.I.
   suffix: Tutorial, Mentor, Janitor
+  categories: [ HideSpawnMenu ]
   components:
   - type: TutorialQuip
     quips:

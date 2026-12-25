@@ -187,7 +187,7 @@
 - type: Tag
   id: TutorialGirder
 
-# On BoxSurvival itself, so it covers every species and departmental variant at once.
+# On BoxSurvival and BoxSurvivalNitrogen. Departmental boxes parent one of those two, so both gas lines carry it.
 - type: Tag
   id: TutorialSurvivalBox
 

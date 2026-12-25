@@ -6,11 +6,12 @@ using Robust.Shared.Prototypes;
 namespace Content.Server.NPC.HTN.Preconditions;
 
 /// <summary>
-/// IsMet if has a satiation component whose satiation for <see cref="BaseSatiationPrecondition.SatiationType"/> meets
+/// IsMet if has a satiation component whose satiation for <see cref="SatiationPrecondition.SatiationType"/> meets
 /// the criteria specified by <see cref="Above"/> and <see cref="Below"/>.
 /// </summary>
 /// <seealso cref="SatiationSystem.IsValueInRange"/>
-public sealed partial class BaseSatiationPrecondition : HTNPrecondition
+//Tutorial: engine 297 type lookup no longer matches class-name suffixes
+public sealed partial class SatiationPrecondition : HTNPrecondition
 {
     [Dependency] private IEntityManager _entManager = default!;
 

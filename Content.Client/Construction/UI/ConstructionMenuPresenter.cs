@@ -26,7 +26,7 @@ namespace Content.Client.Construction.UI
         [Dependency] private EntityManager _entManager = default!;
         [Dependency] private IEntitySystemManager _systemManager = default!;
         [Dependency] private IPrototypeManager _prototypeManager = default!;
-        [Dependency] private IPlacementManager _placementManager = default!;
+        private PlacementSystem _placementManager => _entManager.System<PlacementSystem>(); //Tutorial
         [Dependency] private IUserInterfaceManager _uiManager = default!;
         [Dependency] private IPlayerManager _playerManager = default!;
         [Dependency] private IClientPreferencesManager _preferencesManager = default!;
@@ -675,7 +675,10 @@ namespace Content.Client.Construction.UI
             _systemManager.SystemLoaded -= OnSystemLoaded;
             _systemManager.SystemUnloaded -= OnSystemUnloaded;
 
-            _placementManager.PlacementChanged -= OnPlacementChanged;
+            //Tutorial - Begin: PlacementSystem may already be unloaded during client reset.
+            if (_systemManager.TryGetEntitySystem<PlacementSystem>(out var placementSystem))
+                placementSystem.PlacementChanged -= OnPlacementChanged;
+            //Tutorial - End
         }
 
         private void OnSystemLoaded(object? sender, SystemChangedArgs args)

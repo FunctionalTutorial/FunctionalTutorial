@@ -334,3 +334,8 @@ Build/_Functional/tutorial-host-linux/
 .cursor/rules/robust-toolbox-readonly.mdc
 /test_results
 /Build/_Functional/tutorial-host-linux
+
+# Local investigation and packager artifacts
+/test-failure-report.md
+/Build/_Functional/packager/
+/Build/_Functional/logs/

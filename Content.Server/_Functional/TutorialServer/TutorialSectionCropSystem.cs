@@ -79,6 +79,7 @@ public sealed partial class TutorialSectionCropSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private ITileDefinitionManager _tiles = default!;
     [Dependency] private TileSystem _tile = default!;
+    [Dependency] private TutorialTileVariantClampSystem _tileClamp = default!;
     [Dependency] private Robust.Shared.Random.IRobustRandom _random = default!;
 
     private EntityQuery<MetaDataComponent> _metaQuery;
@@ -152,6 +153,7 @@ public sealed partial class TutorialSectionCropSystem : EntitySystem
 
         var destGrid = Comp<MapGridComponent>(gridUid);
         CopyRegion(srcGrid, srcGridComp, min, max, gridUid, destGrid);
+        _tileClamp.ClampGrid(gridUid);
         SealPerimeter(gridUid, destGrid, crop.Size.X, crop.Size.Y);
         StripDenied(gridUid);
         EnsureFloorUnderInterior(gridUid, destGrid, crop.Size.X, crop.Size.Y);

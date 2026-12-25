@@ -26,6 +26,7 @@ public sealed partial class TutorialMapSystem : EntitySystem
     [Dependency] private TutorialSalvageArenaSystem _salvageArenas = default!;
     [Dependency] private TutorialShuttleArenaSystem _shuttleArenas = default!;
     [Dependency] private TutorialDragonArenaSystem _dragonArenas = default!;
+    [Dependency] private TutorialTileVariantClampSystem _tileClamp = default!;
 
     /// <summary>
     /// Creates a private tutorial map for a role — shuttle/salvage/nukeops, then stamped
@@ -234,6 +235,9 @@ public sealed partial class TutorialMapSystem : EntitySystem
             gridUid = EntityUid.Invalid;
             return false;
         }
+
+        foreach (var loadedGrid in result.Grids)
+            _tileClamp.ClampGrid(loadedGrid.Owner);
 
         spawnCoords = ResolveSpawnCoords(gridUid);
         return true;

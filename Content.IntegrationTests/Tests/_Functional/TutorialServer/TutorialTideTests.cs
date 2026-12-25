@@ -28,6 +28,12 @@ namespace Content.IntegrationTests.Tests._Functional.TutorialServer;
 [TestOf(typeof(TutorialGoalSensorSystem))]
 public sealed class TutorialTideTests : GameTest
 {
+    public override PoolSettings PoolSettings => new()
+    {
+        Connected = true,
+        PreloadClientResources = true,
+    };
+
     private static readonly ProtoId<TutorialRolePrototype> RoleId = "TutorialTide";
     private static readonly EntProtoId MentorId = "TutorialTideMentor";
     private static readonly EntProtoId TutorialTideBelt = "TutorialTideBelt";

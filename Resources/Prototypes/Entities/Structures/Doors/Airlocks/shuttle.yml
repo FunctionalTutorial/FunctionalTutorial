@@ -118,6 +118,13 @@
   - type: Fixtures
     fixtures:
       fix1:
+        #Tutorial: engine 298 requires fixture shapes; keep the parent shuttle airlock box.
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.49,-0.49,0.49,0.49"
+        density: 100
+        mask:
+          - FullTileMask
         layer:     #removed opaque from the layer, allowing lasers to pass through glass airlocks
         - GlassAirlockLayer
 

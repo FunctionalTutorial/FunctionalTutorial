@@ -330,7 +330,7 @@ public sealed class TutorialServerTests : GameTest
                             "tutorial-coach-say-wrap",
                             out var wrapped,
                             ("entityName", "N.A.N.C.I."),
-                            ("verb", verb),
+                            ("verb", verb!),
                             ("fontType", "Default"),
                             ("fontSize", 12),
                             ("message", "Applicant.")),
